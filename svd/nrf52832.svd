@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <!-- File naming: <vendor>_<part/series name>_svd.xml -->
-<device schemaVersion="1.1" xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" noNamespaceSchemaLocation="CMSIS-SVD.xsd">
+<device xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" schemaVersion="1.1" noNamespaceSchemaLocation="CMSIS-SVD.xsd">
   <vendor>Nordic Semiconductor</vendor>
   <vendorID>Nordic</vendorID>
   <name>nrf52</name>
@@ -24389,6 +24389,112 @@ POSSIBILITY OF SUCH DAMAGE.
               <description>Reserved for future use. Shall be 0.</description>
               <lsb>7</lsb>
               <msb>7</msb>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>NFCTAGSTATE</name>
+          <description>NfcTag state register</description>
+          <addressOffset>0x410</addressOffset>
+          <access>read-only</access>
+          <resetValue>0x00000000</resetValue>
+          <size>0x20</size>
+          <fields>
+            <field>
+              <name>NFCTAGSTATE</name>
+              <description>NfcTag state</description>
+              <lsb>0</lsb>
+              <msb>2</msb>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Disabled</name>
+                  <description>Disabled or sense</description>
+                  <value>0x0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>RampUp</name>
+                  <description>RampUp</description>
+                  <value>0x2</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>Idle</name>
+                  <description>Idle</description>
+                  <value>0x3</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>Receive</name>
+                  <description>Receive</description>
+                  <value>0x4</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>FrameDelay</name>
+                  <description>FrameDelay</description>
+                  <value>0x5</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>Transmit</name>
+                  <description>Transmit</description>
+                  <value>0x6</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>SLEEPSTATE</name>
+          <description>Sleep state during automatic collision resolution</description>
+          <addressOffset>0x420</addressOffset>
+          <access>read-only</access>
+          <resetValue>0x00000000</resetValue>
+          <size>0x20</size>
+          <fields>
+            <field>
+              <name>SLEEPSTATE</name>
+              <description>Reflects the sleep state during automatic collision resolution. Set to IDLE 
+by a GOIDLE task. Set to SLEEP_A when a valid SLEEP_REQ frame is received or by a 
+GOSLEEP task.</description>
+              <lsb>0</lsb>
+              <msb>0</msb>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Idle</name>
+                  <description>State is IDLE.</description>
+                  <value>0x0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>SleepA</name>
+                  <description>State is SLEEP_A.</description>
+                  <value>0x1</value>
+                </enumeratedValue>
+              </enumeratedValues>
+            </field>
+          </fields>
+        </register>
+        <register>
+          <name>AUTOCOLRESCONFIG</name>
+          <description>Controls the auto collision resolution function. This setting must be done before the NFCT peripheral is activated.</description>
+          <addressOffset>0x59C</addressOffset>
+          <access>read-write</access>
+          <resetValue>0x00000002</resetValue>
+          <size>0x20</size>
+          <fields>
+            <field>
+              <name>MODE</name>
+              <description>Enables/disables auto collision resolution</description>
+              <lsb>0</lsb>
+              <msb>0</msb>
+              <enumeratedValues>
+                <enumeratedValue>
+                  <name>Enabled</name>
+                  <description>Auto collision resolution enabled</description>
+                  <value>0x0</value>
+                </enumeratedValue>
+                <enumeratedValue>
+                  <name>Disabled</name>
+                  <description>Auto collision resolution disabled</description>
+                  <value>0x1</value>
+                </enumeratedValue>
+              </enumeratedValues>
             </field>
           </fields>
         </register>

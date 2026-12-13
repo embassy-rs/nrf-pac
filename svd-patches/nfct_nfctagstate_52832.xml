@@ -1,0 +1,48 @@
+<register>
+  <name>NFCTAGSTATE</name>
+  <description>NfcTag state register</description>
+  <addressOffset>0x410</addressOffset>
+  <access>read-only</access>
+  <resetValue>0x00000000</resetValue>
+  <size>0x20</size>
+  <fields>
+    <field>
+      <name>NFCTAGSTATE</name>
+      <description>NfcTag state</description>
+      <lsb>0</lsb>
+      <msb>2</msb>
+      <enumeratedValues>
+        <enumeratedValue>
+          <name>Disabled</name>
+          <description>Disabled or sense</description>
+          <value>0x0</value>
+        </enumeratedValue>
+        <enumeratedValue>
+          <name>RampUp</name>
+          <description>RampUp</description>
+          <value>0x2</value>
+        </enumeratedValue>
+        <enumeratedValue>
+          <name>Idle</name>
+          <description>Idle</description>
+          <value>0x3</value>
+        </enumeratedValue>
+        <enumeratedValue>
+          <name>Receive</name>
+          <description>Receive</description>
+          <value>0x4</value>
+        </enumeratedValue>
+        <enumeratedValue>
+          <name>FrameDelay</name>
+          <description>FrameDelay</description>
+          <value>0x5</value>
+        </enumeratedValue>
+        <enumeratedValue>
+          <name>Transmit</name>
+          <description>Transmit</description>
+          <value>0x6</value>
+        </enumeratedValue>
+      </enumeratedValues>
+    </field>
+  </fields>
+</register>

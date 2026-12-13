@@ -33,3 +33,12 @@ for svd in nrf54l15-app.svd nrf54l10-app.svd nrf54l05-app.svd nrf54lm20a-app.svd
 	    --xpath ".//peripheral[groupName='VPR']/registers/register[name='EVENTS_TRIGGERED[%s]']/dim" \
 	    --value "0x17"
 done
+
+# nRF52832 NFCT has NFCTAGSTATE, SLEEPSTATE and AUTOCOLRESCONFIG at the same offsets and with
+# the same layout as nRF52833/nRF52840, but they're missing in its SVD and product specification.
+# Nordic's own nrfx driver uses them by raw address on nRF52832 (nrfx_nfct.c, and bsp_nfc.c in the nRF5 SDK).
+for reg in nfctagstate sleepstate autocolresconfig; do
+	python3 scripts/add_element.py svd/nrf52832.svd \
+	    --xpath ".//peripheral[name='NFCT']/registers" \
+	    --snippet-file svd-patches/nfct_${reg}_52832.xml
+done

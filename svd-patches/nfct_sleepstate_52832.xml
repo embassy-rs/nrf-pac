@@ -1,0 +1,30 @@
+<register>
+  <name>SLEEPSTATE</name>
+  <description>Sleep state during automatic collision resolution</description>
+  <addressOffset>0x420</addressOffset>
+  <access>read-only</access>
+  <resetValue>0x00000000</resetValue>
+  <size>0x20</size>
+  <fields>
+    <field>
+      <name>SLEEPSTATE</name>
+      <description>Reflects the sleep state during automatic collision resolution. Set to IDLE 
+by a GOIDLE task. Set to SLEEP_A when a valid SLEEP_REQ frame is received or by a 
+GOSLEEP task.</description>
+      <lsb>0</lsb>
+      <msb>0</msb>
+      <enumeratedValues>
+        <enumeratedValue>
+          <name>Idle</name>
+          <description>State is IDLE.</description>
+          <value>0x0</value>
+        </enumeratedValue>
+        <enumeratedValue>
+          <name>SleepA</name>
+          <description>State is SLEEP_A.</description>
+          <value>0x1</value>
+        </enumeratedValue>
+      </enumeratedValues>
+    </field>
+  </fields>
+</register>

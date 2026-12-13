@@ -11521,6 +11521,16 @@ pub mod nfct {
         pub const fn framestatus(self) -> Framestatus {
             unsafe { Framestatus::from_ptr(self.ptr.wrapping_add(0x040cusize) as _) }
         }
+        #[doc = "NfcTag state register."]
+        #[inline(always)]
+        pub const fn nfctagstate(self) -> crate::common::Reg<regs::Nfctagstate, crate::common::R> {
+            unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0410usize) as _) }
+        }
+        #[doc = "Sleep state during automatic collision resolution."]
+        #[inline(always)]
+        pub const fn sleepstate(self) -> crate::common::Reg<regs::Sleepstate, crate::common::R> {
+            unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x0420usize) as _) }
+        }
         #[doc = "Current value driven to the NFC Load Control."]
         #[inline(always)]
         pub const fn currentloadctrl(
@@ -11579,6 +11589,13 @@ pub mod nfct {
         #[inline(always)]
         pub const fn nfcid1(self) -> Nfcid1 {
             unsafe { Nfcid1::from_ptr(self.ptr.wrapping_add(0x0590usize) as _) }
+        }
+        #[doc = "Controls the auto collision resolution function. This setting must be done before the NFCT peripheral is activated."]
+        #[inline(always)]
+        pub const fn autocolresconfig(
+            self,
+        ) -> crate::common::Reg<regs::Autocolresconfig, crate::common::RW> {
+            unsafe { crate::common::Reg::from_ptr(self.ptr.wrapping_add(0x059cusize) as _) }
         }
         #[doc = "NFC-A SENS_RES auto-response settings."]
         #[inline(always)]
@@ -11650,6 +11667,44 @@ pub mod nfct {
         }
     }
     pub mod regs {
+        #[doc = "Controls the auto collision resolution function. This setting must be done before the NFCT peripheral is activated."]
+        #[repr(transparent)]
+        #[derive(Copy, Clone, Eq, PartialEq)]
+        pub struct Autocolresconfig(pub u32);
+        impl Autocolresconfig {
+            #[doc = "Enables/disables auto collision resolution."]
+            #[must_use]
+            #[inline(always)]
+            pub const fn mode(&self) -> super::vals::Mode {
+                let val = (self.0 >> 0usize) & 0x01;
+                super::vals::Mode::from_bits(val as u8)
+            }
+            #[doc = "Enables/disables auto collision resolution."]
+            #[inline(always)]
+            pub const fn set_mode(&mut self, val: super::vals::Mode) {
+                self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+            }
+        }
+        impl Default for Autocolresconfig {
+            #[inline(always)]
+            fn default() -> Autocolresconfig {
+                Autocolresconfig(0)
+            }
+        }
+        #[cfg(feature = "debug")]
+        impl core::fmt::Debug for Autocolresconfig {
+            fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+                f.debug_struct("Autocolresconfig")
+                    .field("mode", &self.mode())
+                    .finish()
+            }
+        }
+        #[cfg(feature = "defmt")]
+        impl defmt::Format for Autocolresconfig {
+            fn format(&self, f: defmt::Formatter) {
+                defmt::write!(f, "Autocolresconfig {{ mode: {:?} }}", self.mode())
+            }
+        }
         #[doc = "Current value driven to the NFC Load Control."]
         #[repr(transparent)]
         #[derive(Copy, Clone, Eq, PartialEq)]
@@ -12280,6 +12335,44 @@ pub mod nfct {
                 defmt::write!(f, "Maxlen {{ maxlen: {=u16:?} }}", self.maxlen())
             }
         }
+        #[doc = "NfcTag state register."]
+        #[repr(transparent)]
+        #[derive(Copy, Clone, Eq, PartialEq)]
+        pub struct Nfctagstate(pub u32);
+        impl Nfctagstate {
+            #[doc = "NfcTag state."]
+            #[must_use]
+            #[inline(always)]
+            pub const fn nfctagstate(&self) -> super::vals::Nfctagstate {
+                let val = (self.0 >> 0usize) & 0x07;
+                super::vals::Nfctagstate::from_bits(val as u8)
+            }
+            #[doc = "NfcTag state."]
+            #[inline(always)]
+            pub const fn set_nfctagstate(&mut self, val: super::vals::Nfctagstate) {
+                self.0 = (self.0 & !(0x07 << 0usize)) | (((val.to_bits() as u32) & 0x07) << 0usize);
+            }
+        }
+        impl Default for Nfctagstate {
+            #[inline(always)]
+            fn default() -> Nfctagstate {
+                Nfctagstate(0)
+            }
+        }
+        #[cfg(feature = "debug")]
+        impl core::fmt::Debug for Nfctagstate {
+            fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+                f.debug_struct("Nfctagstate")
+                    .field("nfctagstate", &self.nfctagstate())
+                    .finish()
+            }
+        }
+        #[cfg(feature = "defmt")]
+        impl defmt::Format for Nfctagstate {
+            fn format(&self, f: defmt::Formatter) {
+                defmt::write!(f, "Nfctagstate {{ nfctagstate: {:?} }}", self.nfctagstate())
+            }
+        }
         #[doc = "Result of last incoming frames."]
         #[repr(transparent)]
         #[derive(Copy, Clone, Eq, PartialEq)]
@@ -12782,6 +12875,44 @@ pub mod nfct {
                 )
             }
         }
+        #[doc = "Sleep state during automatic collision resolution."]
+        #[repr(transparent)]
+        #[derive(Copy, Clone, Eq, PartialEq)]
+        pub struct Sleepstate(pub u32);
+        impl Sleepstate {
+            #[doc = "Reflects the sleep state during automatic collision resolution. Set to IDLE by a GOIDLE task. Set to SLEEP_A when a valid SLEEP_REQ frame is received or by a GOSLEEP task."]
+            #[must_use]
+            #[inline(always)]
+            pub const fn sleepstate(&self) -> super::vals::Sleepstate {
+                let val = (self.0 >> 0usize) & 0x01;
+                super::vals::Sleepstate::from_bits(val as u8)
+            }
+            #[doc = "Reflects the sleep state during automatic collision resolution. Set to IDLE by a GOIDLE task. Set to SLEEP_A when a valid SLEEP_REQ frame is received or by a GOSLEEP task."]
+            #[inline(always)]
+            pub const fn set_sleepstate(&mut self, val: super::vals::Sleepstate) {
+                self.0 = (self.0 & !(0x01 << 0usize)) | (((val.to_bits() as u32) & 0x01) << 0usize);
+            }
+        }
+        impl Default for Sleepstate {
+            #[inline(always)]
+            fn default() -> Sleepstate {
+                Sleepstate(0)
+            }
+        }
+        #[cfg(feature = "debug")]
+        impl core::fmt::Debug for Sleepstate {
+            fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+                f.debug_struct("Sleepstate")
+                    .field("sleepstate", &self.sleepstate())
+                    .finish()
+            }
+        }
+        #[cfg(feature = "defmt")]
+        impl defmt::Format for Sleepstate {
+            fn format(&self, f: defmt::Formatter) {
+                defmt::write!(f, "Sleepstate {{ sleepstate: {:?} }}", self.sleepstate())
+            }
+        }
         #[doc = "Third last NFCID1 part (10 bytes ID)."]
         #[repr(transparent)]
         #[derive(Copy, Clone, Eq, PartialEq)]
@@ -13157,6 +13288,38 @@ pub mod nfct {
         #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
         #[cfg_attr(feature = "debug", derive(Debug))]
         #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+        pub enum Mode {
+            #[doc = "Auto collision resolution enabled."]
+            Enabled = 0x0,
+            #[doc = "Auto collision resolution disabled."]
+            Disabled = 0x01,
+        }
+        impl Mode {
+            #[inline(always)]
+            pub const fn from_bits(val: u8) -> Mode {
+                unsafe { core::mem::transmute(val & 0x01) }
+            }
+            #[inline(always)]
+            pub const fn to_bits(self) -> u8 {
+                unsafe { core::mem::transmute(self) }
+            }
+        }
+        impl From<u8> for Mode {
+            #[inline(always)]
+            fn from(val: u8) -> Mode {
+                Mode::from_bits(val)
+            }
+        }
+        impl From<Mode> for u8 {
+            #[inline(always)]
+            fn from(val: Mode) -> u8 {
+                Mode::to_bits(val)
+            }
+        }
+        #[repr(u8)]
+        #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+        #[cfg_attr(feature = "debug", derive(Debug))]
+        #[cfg_attr(feature = "defmt", derive(defmt::Format))]
         pub enum Nfcidsize {
             #[doc = "NFCID1 size: single (4 bytes)."]
             Nfcid1single = 0x0,
@@ -13186,6 +13349,80 @@ pub mod nfct {
             #[inline(always)]
             fn from(val: Nfcidsize) -> u8 {
                 Nfcidsize::to_bits(val)
+            }
+        }
+        #[repr(u8)]
+        #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+        #[cfg_attr(feature = "debug", derive(Debug))]
+        #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+        pub enum Nfctagstate {
+            #[doc = "Disabled or sense."]
+            Disabled = 0x0,
+            _RESERVED_1 = 0x01,
+            #[doc = "RampUp."]
+            RampUp = 0x02,
+            #[doc = "Idle."]
+            Idle = 0x03,
+            #[doc = "Receive."]
+            Receive = 0x04,
+            #[doc = "FrameDelay."]
+            FrameDelay = 0x05,
+            #[doc = "Transmit."]
+            Transmit = 0x06,
+            _RESERVED_7 = 0x07,
+        }
+        impl Nfctagstate {
+            #[inline(always)]
+            pub const fn from_bits(val: u8) -> Nfctagstate {
+                unsafe { core::mem::transmute(val & 0x07) }
+            }
+            #[inline(always)]
+            pub const fn to_bits(self) -> u8 {
+                unsafe { core::mem::transmute(self) }
+            }
+        }
+        impl From<u8> for Nfctagstate {
+            #[inline(always)]
+            fn from(val: u8) -> Nfctagstate {
+                Nfctagstate::from_bits(val)
+            }
+        }
+        impl From<Nfctagstate> for u8 {
+            #[inline(always)]
+            fn from(val: Nfctagstate) -> u8 {
+                Nfctagstate::to_bits(val)
+            }
+        }
+        #[repr(u8)]
+        #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd)]
+        #[cfg_attr(feature = "debug", derive(Debug))]
+        #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+        pub enum Sleepstate {
+            #[doc = "State is IDLE."]
+            Idle = 0x0,
+            #[doc = "State is SLEEP_A."]
+            SleepA = 0x01,
+        }
+        impl Sleepstate {
+            #[inline(always)]
+            pub const fn from_bits(val: u8) -> Sleepstate {
+                unsafe { core::mem::transmute(val & 0x01) }
+            }
+            #[inline(always)]
+            pub const fn to_bits(self) -> u8 {
+                unsafe { core::mem::transmute(self) }
+            }
+        }
+        impl From<u8> for Sleepstate {
+            #[inline(always)]
+            fn from(val: u8) -> Sleepstate {
+                Sleepstate::from_bits(val)
+            }
+        }
+        impl From<Sleepstate> for u8 {
+            #[inline(always)]
+            fn from(val: Sleepstate) -> u8 {
+                Sleepstate::to_bits(val)
             }
         }
     }

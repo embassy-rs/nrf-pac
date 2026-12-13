@@ -21,7 +21,8 @@ except ImportError:
 def validate_xml_snippet(snippet: str) -> etree._Element:
     """Validate and parse an XML snippet."""
     try:
-        return etree.fromstring(snippet.encode())
+        # Drop the snippet's own whitespace so pretty_print indents it like the rest of the file.
+        return etree.fromstring(snippet.encode(), etree.XMLParser(remove_blank_text=True))
     except etree.XMLSyntaxError as e:
         raise ValueError(f"Invalid XML snippet: {e}")
 

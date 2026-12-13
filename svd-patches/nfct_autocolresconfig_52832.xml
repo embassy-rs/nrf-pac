@@ -1,0 +1,28 @@
+<register>
+  <name>AUTOCOLRESCONFIG</name>
+  <description>Controls the auto collision resolution function. This setting must be done before the NFCT peripheral is activated.</description>
+  <addressOffset>0x59C</addressOffset>
+  <access>read-write</access>
+  <resetValue>0x00000002</resetValue>
+  <size>0x20</size>
+  <fields>
+    <field>
+      <name>MODE</name>
+      <description>Enables/disables auto collision resolution</description>
+      <lsb>0</lsb>
+      <msb>0</msb>
+      <enumeratedValues>
+        <enumeratedValue>
+          <name>Enabled</name>
+          <description>Auto collision resolution enabled</description>
+          <value>0x0</value>
+        </enumeratedValue>
+        <enumeratedValue>
+          <name>Disabled</name>
+          <description>Auto collision resolution disabled</description>
+          <value>0x1</value>
+        </enumeratedValue>
+      </enumeratedValues>
+    </field>
+  </fields>
+</register>
